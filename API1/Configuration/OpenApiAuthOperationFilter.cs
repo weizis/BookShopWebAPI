@@ -9,25 +9,18 @@ namespace API1.Configuration
     {
         public void Apply(OpenApiOperation operation, OperationFilterContext context)
         {
-            var actionMetadata =
-                context.ApiDescription.ActionDescriptor.EndpointMetadata;
+            var actionMetadata = context.ApiDescription.ActionDescriptor.EndpointMetadata;
 
-            var markedWithAuthorize = actionMetadata
-                .Any(metadataItem => metadataItem is IAuthorizeData);
+            var markedWithAuthorize = actionMetadata.Any(
+                metadataItem => metadataItem is IAuthorizeData);
 
-            var markedWithAllowAnonymous = actionMetadata
-                .Any(metadataItem => metadataItem is IAllowAnonymous);
-
-            if (markedWithAuthorize && !markedWithAllowAnonymous)
+            if (markedWithAuthorize)
             {
-                var securityScheme =
-                    new OpenApiSecuritySchemeReference("Bearer", context.Document);
-
                 operation.Security ??= new List<OpenApiSecurityRequirement>();
 
                 operation.Security.Add(new OpenApiSecurityRequirement
                 {
-                    [securityScheme] = []
+                    [new OpenApiSecuritySchemeReference("Bearer", context.Document)] = []
                 });
             }
         }

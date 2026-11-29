@@ -51,8 +51,11 @@ namespace API1.Services
         private TokenDto GenerateToken(User user)
         {
             var jwtSettings = _configuration.GetSection("JwtSettings");
-            var secretKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSettings["SecretKey"]!));
-            var credentials = new SigningCredentials(secretKey, SecurityAlgorithms.HmacSha256);
+            var secretKey = new SymmetricSecurityKey(
+                Encoding.UTF8.GetBytes(jwtSettings["SecretKey"]!));
+
+            var credentials = new SigningCredentials(
+                secretKey, SecurityAlgorithms.HmacSha256);
 
             var claims = new List<Claim>
             {
@@ -91,7 +94,8 @@ namespace API1.Services
 
             if (existingUser != null)
             {
-                throw new ConflictException("Пользователь с таким email уже существует.");
+                throw new ConflictException(
+                    "Пользователь с таким email уже существует.");
             }
 
             var clientRole = await _context.Roles
@@ -99,7 +103,8 @@ namespace API1.Services
 
             if (clientRole == null)
             {
-                throw new BadRequestException("Роль 'Клиент' не найдена в системе.");
+                throw new BadRequestException(
+                    "Роль 'Клиент' не найдена в системе.");
             }
 
             var newUser = new User

@@ -1,6 +1,5 @@
 ﻿
 using API1.DTOs.Auth;
-using API1.DTOs.User;
 
 namespace API1.Services.Interfaces
 {

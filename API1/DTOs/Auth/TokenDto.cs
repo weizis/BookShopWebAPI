@@ -1,4 +1,5 @@
-﻿namespace API1.DTOs.Auth
+﻿
+namespace API1.DTOs.Auth
 {
     public class TokenDto
     {
