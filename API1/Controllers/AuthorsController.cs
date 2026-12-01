@@ -40,7 +40,8 @@ namespace API1.Controllers
         }
 
         [HttpPost]
-        [Authorize]
+        [Authorize(Roles = "Админ")]
+
         public async Task<ActionResult<AuthorDto>> Create(CreateAuthorDto dto)
         {
             try
@@ -55,7 +56,8 @@ namespace API1.Controllers
         }
 
         [HttpPut("{id}")]
-        [Authorize]
+        [Authorize(Roles = "Админ")]
+
         public async Task<IActionResult> Update(int id, CreateAuthorDto dto)
         {
             try
@@ -70,7 +72,7 @@ namespace API1.Controllers
         }
 
         [HttpDelete("{id}")]
-        [Authorize]
+        [Authorize(Roles = "Админ")]
         public async Task<IActionResult> Delete(int id)
         {
             try
